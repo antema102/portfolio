@@ -1,663 +1,73 @@
-(function ($) {
-  "use strict";
-
-  // Spinner
-  var spinner = function () {
-    setTimeout(function () {
-      if ($("#spinner").length > 0) {
-        $("#spinner").removeClass("show");
-      }
-    }, 1000);
-  };
-  spinner();
-
-  // Initiate the wowjs
-  new WOW().init();
-
-  // Navbar on scrolling
-  $(window).scroll(function () {
-    if ($(this).scrollTop() > 100) {
-      $(".navbar").fadeIn("slow").css("display", "flex");
-    } else {
-      $(".navbar").fadeOut("slow").css("display", "none");
-    }
-  });
-
-  // Smooth scrolling on the navbar links
-  $(".navbar-nav a").on("click", function (event) {
-    if (this.hash !== "") {
-      event.preventDefault();
-
-      $("html, body").animate(
-        {
-          scrollTop: $(this.hash).offset().top - 45,
-        },
-        1000,
-        "easeInOutExpo"
-      );
-
-      if ($(this).parents(".navbar-nav").length) {
-        $(".navbar-nav .active").removeClass("active");
-        $(this).closest("a").addClass("active");
-      }
-    }
-  });
-
-  // Back to top button
-  $(window).scroll(function () {
-    if ($(this).scrollTop() > 300) {
-      $(".back-to-top").fadeIn("slow");
-    } else {
-      $(".back-to-top").fadeOut("slow");
-    }
-  });
-
-  $(".back-to-top").click(function () {
-    $("html, body").animate({ scrollTop: 0 }, 800, "easeInOutExpo");
-    return false;
-  });
-
-  // Typed Initiate/
-
-  if ($(".typed-text-output").length == 1) {
-    var typed_strings = $(".typed-text").text();
-    var typed = new Typed(".typed-text-output", {
-      strings: typed_strings.split(", "),
-      typeSpeed: 100,
-      backSpeed: 20,
-      smartBackspace: false,
-      loop: true,
-    });
-  }
-
-  {
-    /*
-
-    var $videoSrc;
-$('.btn-play').click(function(){
-    $videoSrc=$(this).data('src');
-    $('#video').attr('src',$videoSrc);
-    
-})
-
-// Capturer la source de la vidéo au clic sur le bouton .btn-play
-$('.btn-close').click(function () {
-    $('#video').attr('src','');
-});
-*/
-  }
-
-  // Facts counter
-  /*   $('[data-toggle="counter-up"]').counterUp({
-        delay: 10,
-        time: 2000
-    });*/
-
-  // Skills
-  $(".skill").waypoint(
-    function () {
-      $(".progress .progress-bar").each(function () {
-        $(this).css("width", $(this).attr("aria-valuenow") + "%");
-      });
-    },
-    { offset: "80%" }
-  );
-
-  // Portfolio isotope and filter
-  var portfolioIsotope = $(".portfolio-container").isotope({
-    itemSelector: ".portfolio-item",
-    layoutMode: "fitRows",
-  });
-  $("#portfolio-flters li").on("click", function () {
-    $("#portfolio-flters li").removeClass("active");
-    $(this).addClass("active");
-
-    portfolioIsotope.isotope({ filter: $(this).data("filter") });
-  });
-
-  // Testimonials carousel
-  /*   $(".testimonial-carousel").owlCarousel({
-        autoplay: true,
-        smartSpeed: 1000,
-        items: 1,
-        dots: true,
-        loop: true,
-    });
-
-*/
-
-  // Contact Form Handler with EmailJS
-  $("#contactForm").submit(function (event) {
-    event.preventDefault(); // Empêche le rechargement de page
-
-    // Vérifier si EmailJS est chargé
-    if (typeof emailjs === "undefined") {
-      $("#Alert")
-        .css("color", "red")
-        .text(
-          "Erreur: Service d'envoi non disponible. Veuillez réessayer plus tard."
-        );
-      console.error("EmailJS library not loaded");
-      return;
-    }
-
-    // Récupérer les données du formulaire
-    var name = $("#name").val().trim();
-    var email = $("#email").val().trim();
-    var subject = $("#subject").val().trim();
-    var message = $("#message").val().trim();
-
-    // Validation basique
-    if (!name || !email || !subject || !message) {
-      $("#Alert").css("color", "red").text("Veuillez remplir tous les champs.");
-      return;
-    }
-
-    // Validation de l'email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      $("#Alert").css("color", "red").text("Veuillez entrer un email valide.");
-      return;
-    }
-
-    // Message de chargement
-    $("#Alert").css("color", "#6244C5").text("Envoi en cours...");
-
-    // Désactiver le bouton pendant l'envoi
-    const submitBtn = $(this).find('button[type="submit"]');
-    const originalText = submitBtn.html();
-    submitBtn
-      .prop("disabled", true)
-      .html('<i class="fa fa-spinner fa-spin"></i> Envoi...');
-
-    const formElement = this;
-
-    // Envoi à ton Gmail (admin)
-    emailjs
-      .sendForm("service_v02c1ny", "template_ak8sug8", formElement)
-      .then(function () {
-        // Envoi automatique à l'utilisateur
-        return emailjs.sendForm(
-          "service_v02c1ny",
-          "template_hnq21th",
-          formElement
-        );
-      })
-      .then(function () {
-        $("#Alert")
-          .css("color", "green")
-          .text("Message envoyé avec succès! ✅ Je vous répondrai bientôt.");
-
-        // Réinitialiser le formulaire après l'envoi réussi
-        formElement.reset();
-
-        // Cacher le message après 5 secondes
-        setTimeout(function () {
-          $("#Alert").text("");
-        }, 5000);
-      })
-      .catch(function (error) {
-        console.error("Erreur EmailJS:", error);
-        $("#Alert")
-          .css("color", "red")
-          .text(
-            "Erreur lors de l'envoi ❌ : " +
-              (error.text || "Veuillez réessayer plus tard.")
-          );
-      })
-      .finally(function () {
-        // Réactiver le bouton
-        submitBtn.prop("disabled", false).html(originalText);
-      });
-  });
-})(jQuery);
-
-// Modern animation effects
-document.addEventListener("DOMContentLoaded", function () {
-  // Intersection Observer for scroll animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: "0px 0px -50px 0px",
-  };
-
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  }, observerOptions);
-
-  // Observe all sections
-  const sections = document.querySelectorAll(
-    ".container-xxl, .container-fluid"
-  );
-  sections.forEach((section) => {
-    section.style.opacity = "0";
-    section.style.transform = "translateY(30px)";
-    section.style.transition = "opacity 0.8s ease, transform 0.8s ease";
-    observer.observe(section);
-  });
-
-  // Add parallax effect to hero section (with throttling)
-  let ticking = false;
-  window.addEventListener("scroll", function () {
-    if (!ticking) {
-      window.requestAnimationFrame(function () {
-        const scrolled = window.pageYOffset;
-        const heroContainer = document.querySelector(".hero-container");
-        if (heroContainer && scrolled < window.innerHeight) {
-          heroContainer.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-
-  // Add hover effect to skill items
-  const skillItems = document.querySelectorAll(".skill");
-  skillItems.forEach((skill) => {
-    skill.addEventListener("mouseenter", function () {
-      this.style.transform = "translateX(10px)";
-      this.style.transition = "transform 0.3s ease";
-    });
-    skill.addEventListener("mouseleave", function () {
-      this.style.transform = "translateX(0)";
-    });
-  });
-
-  // Animated counter for progress bars
-  const progressBars = document.querySelectorAll(".progress-bar");
-  const animateProgressBars = () => {
-    progressBars.forEach((bar) => {
-      const value = bar.getAttribute("aria-valuenow");
-      bar.style.width = value + "%";
-    });
-  };
-
-  // Trigger progress bar animation when in view
-  const progressObserver = new IntersectionObserver(
-    function (entries) {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateProgressBars();
-          progressObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
-
-  const skillSection = document.querySelector("#skill");
-  if (skillSection) {
-    progressObserver.observe(skillSection);
-  }
-
-  // Add stagger animation to project cards
-  const projectCards = document.querySelectorAll(".service-item");
-  projectCards.forEach((card, index) => {
-    card.style.opacity = "0";
-    card.style.transform = "translateY(30px)";
-    setTimeout(() => {
-      card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
-      card.style.opacity = "1";
-      card.style.transform = "translateY(0)";
-    }, index * 100);
-  });
-
-  // Add ripple effect to buttons
-  const buttons = document.querySelectorAll(".btn");
-  buttons.forEach((button) => {
-    button.addEventListener("click", function (e) {
-      const ripple = document.createElement("span");
-      const rect = this.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const x = e.clientX - rect.left - size / 2;
-      const y = e.clientY - rect.top - size / 2;
-
-      ripple.style.width = ripple.style.height = size + "px";
-      ripple.style.left = x + "px";
-      ripple.style.top = y + "px";
-      ripple.classList.add("ripple-effect");
-
-      this.appendChild(ripple);
-
-      setTimeout(() => ripple.remove(), 600);
-    });
-  });
-});
-
-// Add smooth reveal animation for portfolio items
-$(document).ready(function () {
-  $(".portfolio-item").each(function (index) {
-    const item = $(this);
-    item.css({
-      opacity: "0",
-      transform: "scale(0.8)",
-      transition: "opacity 0.6s ease, transform 0.6s ease",
-    });
-    setTimeout(function () {
-      item.css({
-        opacity: "1",
-        transform: "scale(1)",
-      });
-    }, index * 100);
-  });
-});
-
-$(document).ready(function () {
-  $("#carouselEcotree").carousel({
-    interval: false, // Désactive l'autoplay
-    wrap: false,
-    // Autres options...
-  });
-});
-
-$(document).ready(function () {
-  $("#carouselODC").carousel({
-    interval: false, // Désactive l'autoplay
-    wrap: false,
-    // Autres options...
-  });
-});
-
-$(document).ready(function () {
-  $("#carouselIlo").carousel({
-    interval: false, // Désactive l'autoplay
-    wrap: false,
-    // Autres options...
-  });
-});
-
-$(document).ready(function () {
-  $("#carousel_ODC_1").carousel({
-    interval: false, // Désactive l'autoplay
-    wrap: false,
-    // Autres options...
-  });
-});
-
-// Copy email to clipboard function
-function copyEmail() {
-  const email = "antema103@gmail.com";
-
-  // Modern clipboard API
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard
-      .writeText(email)
-      .then(() => {
-        showCopyFeedback();
-      })
-      .catch((err) => {
-        // Fallback method
-        fallbackCopyEmail(email);
-      });
-  } else {
-    // Fallback for older browsers
-    fallbackCopyEmail(email);
-  }
-}
-
-function fallbackCopyEmail(email) {
-  const textArea = document.createElement("textarea");
-  textArea.value = email;
-  textArea.style.position = "fixed";
-  textArea.style.left = "-999999px";
-  document.body.appendChild(textArea);
-  textArea.select();
-
-  try {
-    document.execCommand("copy");
-    showCopyFeedback();
-  } catch (err) {
-    console.error("Failed to copy email:", err);
-  }
-
-  document.body.removeChild(textArea);
-}
-
-function showCopyFeedback() {
-  const feedback = document.getElementById("copyFeedback");
-  const btn = document.getElementById("copyEmailBtn");
-
-  feedback.style.display = "block";
-  btn.innerHTML = '<i class="fa fa-check"></i>';
-
-  setTimeout(() => {
-    feedback.style.display = "none";
-    btn.innerHTML = '<i class="fa fa-copy"></i>';
-  }, 2000);
-}
-
-// Real-time form validation
-$(document).ready(function () {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  $("#email").on("blur", function () {
-    const email = $(this).val();
-    if (email && !emailRegex.test(email)) {
-      $(this).addClass("is-invalid");
-      if (!$(this).next(".invalid-feedback").length) {
-        $(this).after(
-          '<div class="invalid-feedback">Veuillez entrer un email valide.</div>'
-        );
-      }
-    } else {
-      $(this).removeClass("is-invalid");
-      $(this).next(".invalid-feedback").remove();
-    }
-  });
-
-  // Remove validation on focus
-  $(".form-control").on("focus", function () {
-    $(this).removeClass("is-invalid");
-    $(this).next(".invalid-feedback").remove();
-  });
-});
-
-// Scroll progress bar with throttling
 (function () {
-  let scrollTicking = false;
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function updateScrollProgress() {
-    const scrollProgressBar = document.getElementById("scrollProgressBar");
-    if (scrollProgressBar) {
-      const winScroll =
-        document.body.scrollTop || document.documentElement.scrollTop;
-      const height =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      scrollProgressBar.style.width = scrolled + "%";
-    }
-    scrollTicking = false;
+  /* Mobile menu */
+  var navBar = document.querySelector(".nav");
+  var burger = document.querySelector(".burger");
+  function setMenu(open) {
+    navBar.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  }
+  burger.addEventListener("click", function () { setMenu(!navBar.classList.contains("open")); });
+  navBar.querySelectorAll("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!navBar.contains(e.target)) setMenu(false); });
+
+  /* Hero collage follows the pointer a little */
+  var collage = document.querySelector(".collage");
+  if (collage && !reduce && window.matchMedia("(pointer: fine)").matches) {
+    var shots = collage.querySelectorAll(".shot");
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      shots.forEach(function (s) {
+        var d = +s.dataset.depth;
+        s.style.transform = "translate(" + (-x * d) + "px," + (-y * d) + "px) rotate(var(--r))";
+      });
+    });
+    hero.addEventListener("pointerleave", function () {
+      shots.forEach(function (s) { s.style.transform = ""; });
+    });
   }
 
-  window.addEventListener("scroll", function () {
-    if (!scrollTicking) {
-      window.requestAnimationFrame(updateScrollProgress);
-      scrollTicking = true;
-    }
+  /* Enlarge a screenshot */
+  var viewer = document.querySelector(".viewer");
+  var viewerImg = viewer.querySelector("img");
+  document.querySelectorAll(".zoom").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      viewerImg.src = btn.dataset.full;
+      viewerImg.alt = btn.querySelector("img").alt;
+      if (viewer.showModal) viewer.showModal(); else window.open(btn.dataset.full, "_blank");
+    });
+  });
+  viewer.querySelector(".viewer-close").addEventListener("click", function () { viewer.close(); });
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) viewer.close(); });
+
+  /* Contact form with EmailJS */
+  var form = document.getElementById("contactForm");
+  var status = document.getElementById("formStatus");
+  function show(msg, kind) { status.textContent = msg; status.className = "form-status" + (kind ? " " + kind : ""); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var name = f.from_name.value.trim(), email = f.reply_to.value.trim();
+    var subject = f.subject.value.trim(), message = f.message.value.trim();
+    if (!name || !email || !subject || !message) { show("Remplissez les quatre champs pour envoyer le message.", "err"); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("Cette adresse email n’est pas valide.", "err"); return; }
+    if (typeof emailjs === "undefined") { show("L’envoi ne marche pas pour le moment. Écrivez à antema103@gmail.com.", "err"); return; }
+
+    var btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; btn.textContent = "Envoi…"; show("");
+    emailjs.init({ publicKey: "9BYTqlM8GgIn1_e1o" });
+    emailjs.sendForm("service_v02c1ny", "template_ak8sug8", form)
+      .then(function () { return emailjs.sendForm("service_v02c1ny", "template_hnq21th", form); })
+      .then(function () { show("Message envoyé. Vous recevrez une copie par email.", "ok"); form.reset(); })
+      .catch(function (err) { console.error("EmailJS", err); show("Le message n’est pas parti. Réessayez ou écrivez à antema103@gmail.com.", "err"); })
+      .finally(function () { btn.disabled = false; btn.textContent = "Envoyer"; });
   });
 })();
-
-// Smooth scroll to anchor links
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    const href = this.getAttribute("href");
-    if (href !== "#" && href.length > 1) {
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    }
-  });
-});
-
-// ============================================
-// DYNAMIC ENHANCEMENTS - Additional Interactivity
-// ============================================
-
-// Navbar scroll effect - add class when scrolled
-$(window).on("scroll", function () {
-  if ($(this).scrollTop() > 100) {
-    $(".navbar").addClass("scrolled");
-  } else {
-    $(".navbar").removeClass("scrolled");
-  }
-});
-
-// Throttle utility function
-function throttle(func, limit) {
-  let inThrottle;
-  return function () {
-    const args = arguments;
-    const context = this;
-    if (!inThrottle) {
-      func.apply(context, args);
-      inThrottle = true;
-      setTimeout(() => (inThrottle = false), limit);
-    }
-  };
-}
-
-// Enhanced portfolio hover with tilt effect (throttled)
-$(".portfolio-item")
-  .on(
-    "mousemove",
-    throttle(function (e) {
-      const rect = this.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = (y - centerY) / 20;
-      const rotateY = (centerX - x) / 20;
-
-      $(this)
-        .find(".portfolio-img")
-        .css({
-          transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-        });
-    }, 16)
-  )
-  .on("mouseleave", function () {
-    $(this).find(".portfolio-img").css({
-      transform: "perspective(1000px) rotateX(0) rotateY(0)",
-    });
-  });
-
-// Magnetic effect for social buttons (throttled)
-$(".btn-square")
-  .on(
-    "mousemove",
-    throttle(function (e) {
-      const rect = this.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      $(this).css({
-        transform: `translateX(${x * 0.3}px) translateY(${y * 0.3}px)`,
-      });
-    }, 16)
-  )
-  .on("mouseleave", function () {
-    $(this).css({
-      transform: "translateX(0) translateY(0)",
-    });
-  });
-
-// Typewriter effect enhancement - cursor blink
-$(document).ready(function () {
-  // Update icon based on dark mode
-  function updateDarkModeIcon() {
-    const isDarkMode = document.body.classList.contains("dark-mode");
-    const icon = document.querySelector("#darkModeToggle i");
-    if (icon) {
-      icon.className = isDarkMode ? "fas fa-sun" : "fas fa-moon";
-    }
-  }
-
-  // Initial icon update
-  updateDarkModeIcon();
-
-  // Observe dark mode changes
-  const darkModeObserver = new MutationObserver(function (mutations) {
-    mutations.forEach(function (mutation) {
-      if (mutation.attributeName === "class") {
-        updateDarkModeIcon();
-      }
-    });
-  });
-
-  darkModeObserver.observe(document.body, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
-});
-
-// Counter animation for numbers (if needed)
-function animateValue(element, start, end, duration) {
-  let startTimestamp = null;
-  const step = (timestamp) => {
-    if (!startTimestamp) startTimestamp = timestamp;
-    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-    const value = Math.floor(progress * (end - start) + start);
-    element.textContent = value + "%";
-    if (progress < 1) {
-      window.requestAnimationFrame(step);
-    }
-  };
-  window.requestAnimationFrame(step);
-}
-
-// Lazy loading for images not using data-lightbox
-const lazyImages = document.querySelectorAll('img[loading="lazy"]');
-if ("loading" in HTMLImageElement.prototype) {
-  // Native lazy loading supported
-  lazyImages.forEach((img) => {
-    img.src = img.dataset.src || img.src;
-  });
-} else {
-  // Fallback for older browsers
-  const lazyImageObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        img.src = img.dataset.src || img.src;
-        lazyImageObserver.unobserve(img);
-      }
-    });
-  });
-  lazyImages.forEach((img) => lazyImageObserver.observe(img));
-}
-
-// Smooth reveal for content sections
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        entry.target.style.opacity = "1";
-        entry.target.style.transform = "translateY(0)";
-      }
-    });
-  },
-  {
-    threshold: 0.15, // Trigger when 15% of element is visible for smooth reveal
-    rootMargin: "0px 0px -100px 0px", // Start animation 100px before element enters viewport
-  }
-);
-
-document
-  .querySelectorAll(".service-item, .portfolio-item, .skill")
-  .forEach((el) => {
-    el.classList.add("fade-in-up");
-    revealObserver.observe(el);
-  });
