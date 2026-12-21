@@ -2,7 +2,7 @@
 // La clé reste côté serveur (variable d'environnement GEMINI_API_KEY).
 
 const MODELS = [process.env.GEMINI_MODEL || "gemini-3.8-flash"]
-  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.8-flash-lite,gemini-3.6-flash").split(","))
+  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.6-flash").split(","))
   .map((s) => s.trim()).filter((m, i, a) => m && a.indexOf(m) === i);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
   "https://antema102.github.io,https://portfolio-antema.vercel.app,http://localhost:8765")
