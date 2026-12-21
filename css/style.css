@@ -26,7 +26,9 @@ h1, h2, h3, p { margin: 0; }
 
 /* Nav */
 .nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 26px; padding: 8px 8px 8px 10px; background: rgba(17, 28, 48, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 999px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; flex-shrink: 0; white-space: nowrap; }
+.nav nav a, .nav-cv { white-space: nowrap; }
+.nav { width: max-content; max-width: calc(100% - 24px); }
 .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: #000; }
 .nav nav { display: flex; gap: 22px; }
 .nav nav a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s; }

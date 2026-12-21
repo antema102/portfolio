@@ -1,7 +1,9 @@
 // Assistant du portfolio : fonction Vercel qui interroge Gemini.
 // La clé reste côté serveur (variable d'environnement GEMINI_API_KEY).
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+const MODELS = [process.env.GEMINI_MODEL || "gemini-3.8-flash"]
+  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.6-flash").split(","))
+  .map((s) => s.trim()).filter((m, i, a) => m && a.indexOf(m) === i);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
   "https://antema102.github.io,https://portfolio-antema.vercel.app,http://localhost:8765")
   .split(",").map((s) => s.trim()).filter(Boolean);
@@ -99,21 +101,28 @@ export default async function handler(req, res) {
   }
 
   try {
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 500 },
-        }),
+    const payload = JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+      contents,
+      generationConfig: { temperature: 0.4, maxOutputTokens: 500 },
+    });
+    let r;
+    // Essaie le modèle principal, puis les modèles de secours s'il est surchargé.
+    for (const model of MODELS) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+          { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body: payload }
+        );
+        if (r.ok || (r.status !== 503 && r.status !== 429 && r.status !== 500)) break;
+        console.error("Gemini", model, r.status, "nouvel essai");
+        await new Promise((ok) => setTimeout(ok, 700));
       }
-    );
+      if (r.ok || r.status === 400 || r.status === 401 || r.status === 403) break;
+    }
     if (!r.ok) {
       console.error("Gemini", r.status, await r.text());
-      return res.status(502).json({ error: "L'assistant ne répond pas pour le moment." });
+      return res.status(502).json({ error: "L'assistant est très sollicité en ce moment. Réessayez dans un instant." });
     }
     const data = await r.json();
     const text = (data.candidates?.[0]?.content?.parts || [])
