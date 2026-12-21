@@ -2,7 +2,7 @@
 // La clé reste côté serveur (variable d'environnement GEMINI_API_KEY).
 
 const MODELS = [process.env.GEMINI_MODEL || "gemini-3.8-flash"]
-  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.6-flash").split(","))
+  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.8-flash-lite,gemini-3.6-flash").split(","))
   .map((s) => s.trim()).filter((m, i, a) => m && a.indexOf(m) === i);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
   "https://antema102.github.io,https://portfolio-antema.vercel.app,http://localhost:8765")
@@ -107,18 +107,23 @@ export default async function handler(req, res) {
       generationConfig: { temperature: 0.4, maxOutputTokens: 2048, thinkingConfig: { includeThoughts: false } },
     });
     let r;
-    // Essaie le modèle principal, puis les modèles de secours s'il est surchargé.
+    // Essaie chaque modèle une fois, avec un délai maximum, puis passe au suivant.
     for (const model of MODELS) {
-      for (let attempt = 0; attempt < 2; attempt++) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
         r = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-          { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body: payload }
+          { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY }, body: payload, signal: ctrl.signal }
         );
-        if (r.ok || (r.status !== 503 && r.status !== 429 && r.status !== 500)) break;
-        console.error("Gemini", model, r.status, "nouvel essai");
-        await new Promise((ok) => setTimeout(ok, 700));
+      } catch (e) {
+        console.error("Gemini", model, "délai dépassé ou erreur réseau");
+        r = { ok: false, status: 504, text: async () => "timeout" };
+      } finally {
+        clearTimeout(timer);
       }
       if (r.ok || r.status === 400 || r.status === 401 || r.status === 403) break;
+      console.error("Gemini", model, r.status, "modèle suivant");
     }
     if (!r.ok) {
       console.error("Gemini", r.status, await r.text());
