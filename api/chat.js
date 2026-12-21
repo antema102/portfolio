@@ -104,7 +104,7 @@ export default async function handler(req, res) {
     const payload = JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents,
-      generationConfig: { temperature: 0.4, maxOutputTokens: 500 },
+      generationConfig: { temperature: 0.4, maxOutputTokens: 2048, thinkingConfig: { includeThoughts: false } },
     });
     let r;
     // Essaie le modèle principal, puis les modèles de secours s'il est surchargé.
@@ -126,6 +126,7 @@ export default async function handler(req, res) {
     }
     const data = await r.json();
     const text = (data.candidates?.[0]?.content?.parts || [])
+      .filter((p) => !p.thought)            // ne garde jamais la réflexion interne du modèle
       .map((p) => p.text || "").join("").trim();
     if (!text) return res.status(502).json({ error: "Réponse vide. Reformulez la question." });
     return res.status(200).json({ reply: text });
