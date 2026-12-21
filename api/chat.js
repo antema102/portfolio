@@ -3,7 +3,7 @@
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
-  "https://antema102.github.io,http://localhost:8765")
+  "https://antema102.github.io,https://portfolio-antema.vercel.app,http://localhost:8765")
   .split(",").map((s) => s.trim()).filter(Boolean);
 
 const MAX_MESSAGES = 12;      // historique envoyé au modèle
