@@ -8,6 +8,8 @@
 <meta property="og:title" content="Antema Nirina Andriamihaja, développeur web et mobile">
 <meta property="og:image" content="img/wipwork-home.webp">
 <meta name="theme-color" content="#0C1424">
+<!-- Adresse de la fonction Vercel, par ex. https://mon-projet.vercel.app/api/chat -->
+<meta name="chat-api" content="">
 <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -207,6 +209,32 @@
   <p>© 2026 Antema Nirina Andriamihaja</p>
   <p>Antananarivo, Madagascar</p>
 </footer>
+
+<div class="assistant" hidden>
+  <button class="assistant-toggle" type="button" aria-expanded="false" aria-controls="assistant-panel">
+    <span class="assistant-dot" aria-hidden="true"></span>Poser une question
+  </button>
+  <section id="assistant-panel" class="assistant-panel" aria-label="Assistant du portfolio" hidden>
+    <header class="assistant-head">
+      <div><strong>Assistant</strong><span>Questions sur le parcours et les projets d’Antema</span></div>
+      <button class="assistant-close" type="button" aria-label="Fermer l’assistant">✕</button>
+    </header>
+    <div class="assistant-log" role="log" aria-live="polite">
+      <p class="msg bot">Bonjour ! Posez-moi une question sur le parcours, les projets ou les compétences d’Antema.</p>
+    </div>
+    <div class="assistant-suggest">
+      <button type="button">Quelles sont ses compétences ?</button>
+      <button type="button">Qu’a-t-il fait chez WIPWork ?</button>
+      <button type="button">Comment le contacter ?</button>
+    </div>
+    <form class="assistant-form">
+      <label class="sr-only" for="assistant-input">Votre question</label>
+      <input id="assistant-input" type="text" maxlength="1000" autocomplete="off" placeholder="Votre question…" required>
+      <button type="submit">Envoyer</button>
+    </form>
+    <p class="assistant-note">Réponses générées par IA, à vérifier auprès d’Antema.</p>
+  </section>
+</div>
 
 <dialog class="viewer" aria-label="Capture en grand">
   <button type="button" class="viewer-close">Fermer</button>
