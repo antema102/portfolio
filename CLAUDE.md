@@ -39,3 +39,4 @@ The site is `index.html`, `css/style.css`, `js/main.js`, the variable font in `f
 
 - Check project screenshots for real people's names, emails and phone numbers before adding them.
 - Keep screenshots as WebP; the current ones are 30 to 140 KB.
+- **SEO:** both pages carry Open Graph tags and a JSON-LD `Person` block in `<head>`, in their own language, and `sitemap.xml` lists both pages. When the job title, links or skills change, update them too, and the sitemap's `lastmod`. A `robots.txt` here would be ignored: crawlers only read it at the domain root.
