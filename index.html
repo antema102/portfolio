@@ -1,489 +1,219 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Antema Nirina Andriamihaja, data scraper et développeur Python</title>
-    <meta name="description"
-        content="Data scraper et développeur Python à Antananarivo. Extraction, nettoyage et structuration de données web, applications web et mobiles avec React et Node.js.">
-    <meta name="author" content="Antema Nirina Andriamihaja">
-    <meta name="theme-color" content="#f7bd7c">
-    <meta name="google-site-verification" content="K5uJTtlFMBYU13_51MfBdWy1FeKr--S5z5sh1LBdzuw">
-    <link rel="canonical" href="https://antema102.github.io/portfolio/">
-
-    <meta property="og:type" content="profile">
-    <meta property="og:locale" content="fr_FR">
-    <meta property="og:url" content="https://antema102.github.io/portfolio/">
-    <meta property="og:title" content="Antema Nirina Andriamihaja, data scraper et développeur Python">
-    <meta property="og:description"
-        content="J’extrais des données de sites web, je les nettoie et je les structure. Je développe aussi des applications web et mobiles.">
-    <meta property="og:image" content="https://antema102.github.io/portfolio/img/apercu.png">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Encode+Sans:wdth,wght@75..125,400..800&family=Sometype+Mono:wght@400..600&display=swap">
-    <link rel="stylesheet" href="css/style.css">
-
-    <script>
-        // Avant le premier rendu : thème sombre par défaut, sauf si le visiteur a choisi le clair.
-        document.documentElement.classList.add('js');
-        try {
-            if (localStorage.getItem('darkMode') !== 'disabled') document.documentElement.classList.add('sombre');
-        } catch (e) {
-            document.documentElement.classList.add('sombre');
-        }
-    </script>
-    <script src="js/main.js" defer></script>
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Antema Nirina Andriamihaja",
-        "jobTitle": "Data scraper et développeur Python",
-        "url": "https://antema102.github.io/portfolio/",
-        "address": { "@type": "PostalAddress", "addressLocality": "Antananarivo", "addressCountry": "MG" },
-        "knowsLanguage": ["fr", "mg", "en"],
-        "sameAs": [
-            "https://www.linkedin.com/in/antema-nirina-andriamihaja-4483131a3",
-            "https://github.com/antema102"
-        ]
-    }
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antema Nirina Andriamihaja, développeur web et mobile</title>
+<meta name="description" content="Développeur web et mobile à Antananarivo. React, React Native, Node.js. Front-end web et application mobile de WIPWork.">
+<meta property="og:title" content="Antema Nirina Andriamihaja, développeur web et mobile">
+<meta property="og:image" content="img/wipwork-home.webp">
+<meta name="theme-color" content="#0C1424">
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <a class="evitement" href="#contenu">Aller au contenu</a>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-    <header class="entete">
-        <nav class="nav" aria-label="Navigation principale">
-            <ul class="nav__liens">
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#experience">Expérience</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="theme" id="theme" type="button" aria-label="Thème sombre" aria-pressed="true">
-                <svg class="theme__lune" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
-                </svg>
-                <svg class="theme__soleil" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4.5" />
-                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" />
-                </svg>
-            </button>
-        </nav>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/antema.webp" alt="" width="32" height="32">Antema</a>
+  <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" aria-label="Navigation principale">
+    <a href="#travaux">Travaux</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#competences">Compétences</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="nav-cv" href="cv/CV-Antema-Andriamihaja.pdf" download>CV</a>
+</header>
+
+<main id="contenu">
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="kicker">Développeur web et mobile</p>
+      <h1>Antema Nirina<br>Andriamihaja</h1>
+      <p class="hero-role">Basé à Antananarivo. Je construis des applications React Native et des interfaces React, avec Node.js côté serveur.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#travaux">Voir mes travaux</a>
+        <a class="btn ghost" href="cv/CV-Antema-Andriamihaja.pdf" download>Télécharger le CV</a>
+      </div>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <div class="shot shot-web" data-depth="10">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <img src="img/wipwork-home.webp" alt="" width="1375" height="868">
+      </div>
+      <div class="shot shot-design" data-depth="18">
+        <img src="img/gatefirst-desktop.webp" alt="" width="1375" height="862">
+      </div>
+      <div class="shot shot-phone" data-depth="28">
+        <img src="img/app-accueil.webp" alt="" width="674" height="1390">
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Projets et entreprises">
+    <span>WIPWork</span><span>WIP Outsourcing</span><span>GateFirst Aviation</span><span>Orange Digital Center</span><span>AFI Assurance</span><span>Gate Company</span>
+  </div>
+
+  <section class="section" id="travaux">
+    <header class="section-head">
+      <h2>Travaux</h2>
+      <p>Applications en production, sites et maquettes, avec de vraies captures.</p>
     </header>
 
-    <main id="contenu">
+    <!-- WIPWork -->
+    <article class="case case-wip">
+      <div class="case-intro">
+        <p class="case-tag">Application mobile et site web · 2024 à aujourd’hui</p>
+        <h3>WIPWork</h3>
+        <p>Plateforme qui met en relation candidats et entreprises, avec une recherche de profils et une optimisation de CV par IA. Dans l’équipe, je m’occupe du front-end web et de l’application mobile. Nous avons refait entièrement l’application et le site.</p>
+        <ul class="chips"><li>React Native</li><li>React</li><li>TypeScript</li><li>Redux</li><li>Firebase</li></ul>
+        <p class="case-links"><a href="https://www.wipwork.com" target="_blank" rel="noopener">wipwork.com</a><a href="https://apps.apple.com/fr/app/wipwork/id6443874679" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.wipwork" target="_blank" rel="noopener">Google Play</a></p>
+      </div>
 
-        <!-- Accueil : cadres aux couleurs du calque d'inspection des navigateurs (margin, border, padding, contenu) -->
-        <section class="accueil" aria-labelledby="nom">
-            <div class="accueil__bordure">
-                <div class="accueil__contenu">
-                    <div class="presentation">
-                        <h1 id="nom">Antema Nirina Andriamihaja</h1>
-                        <p class="presentation__role">Data scraper et développeur Python à Antananarivo.</p>
-                        <p>J’extrais des données de sites web, y compris les plus dynamiques, puis je les nettoie et je
-                            les structure. Je développe aussi des applications web et mobiles.</p>
-                        <p class="actions">
-                            <a class="bouton" href="Cv/cv_antema.pdf"
-                                download="CV_Antema_Nirina_Andriamihaja.pdf">Télécharger mon CV</a>
-                            <a class="bouton bouton--contour" href="#contact">M’écrire</a>
-                        </p>
-                    </div>
-
-                    <!-- Rempli par js/main.js, qui lit les attributs data-champ de la page -->
-                    <section class="extracteur" id="extracteur" aria-labelledby="extracteur-titre">
-                        <h2 id="extracteur-titre">Extrayez les données de cette page</h2>
-                        <p class="extracteur__aide">Choisissez ce que vous cherchez, ou écrivez votre propre sélecteur
-                            CSS.</p>
-
-                        <div class="choix" role="group" aria-label="Données à extraire">
-                            <button type="button" data-selecteur=".poste" aria-pressed="true">Expérience</button>
-                            <button type="button" data-selecteur=".projet" aria-pressed="false">Projets</button>
-                            <button type="button" data-selecteur=".competence"
-                                aria-pressed="false">Compétences</button>
-                            <button type="button" data-selecteur=".diplome" aria-pressed="false">Formation</button>
-                        </div>
-
-                        <form class="requete" id="requete">
-                            <label for="selecteur">Sélecteur CSS</label>
-                            <div class="requete__ligne">
-                                <input id="selecteur" type="text" value=".poste" autocomplete="off" autocapitalize="off"
-                                    spellcheck="false" aria-describedby="etat">
-                                <button class="bouton bouton--petit" type="submit">Extraire</button>
-                            </div>
-                        </form>
-
-                        <div class="resultat" id="resultat" tabindex="0" role="region"
-                            aria-label="Données extraites"></div>
-
-                        <div class="extracteur__pied">
-                            <p id="etat" role="status"></p>
-                            <label class="bascule">
-                                <input type="checkbox" id="nettoyer" role="switch">
-                                <span>Nettoyer (regex)</span>
-                            </label>
-                            <div class="exports" role="group" aria-label="Télécharger les données">
-                                <button type="button" data-export="csv">CSV</button>
-                                <button type="button" data-export="json">JSON</button>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </section>
-
-        <section class="bloc" id="methode" aria-labelledby="methode-titre">
-            <h2 id="methode-titre">Du site web à la donnée propre</h2>
-            <ol class="etapes">
-                <li>
-                    <h3>Analyser le site</h3>
-                    <p>Arborescence, types de pages, variations de templates : je repère d’abord où se trouvent les
-                        données.</p>
-                </li>
-                <li>
-                    <h3>Extraire</h3>
-                    <p>Sélecteurs CSS et XPath, même avec du JavaScript, des formulaires ou de la pagination.
-                        Temporisations, proxies rotatifs et captchas gérés avec SeleniumBase.</p>
-                </li>
-                <li>
-                    <h3>Nettoyer</h3>
-                    <p>Des regex pour normaliser les valeurs, des contrôles de cohérence pour repérer les erreurs.</p>
-                </li>
-                <li>
-                    <h3>Automatiser et livrer</h3>
-                    <p>Des scripts Python planifiés sur une VM Windows, et une API REST Flask quand il en faut une.</p>
-                </li>
-            </ol>
-        </section>
-
-        <section class="bloc" id="projets" aria-labelledby="projets-titre">
-            <h2 id="projets-titre">Projets web</h2>
-
-            <article class="projet">
-                <div class="projet__texte">
-                    <h3 data-champ="projet">Gestion et réservation de salles</h3>
-                    <p class="projet__client">Pour <a href="https://www.orange.mg" target="_blank"
-                            rel="noopener noreferrer" data-champ="client">Orange Digital Center Madagascar</a></p>
-                    <p>Les utilisateurs voient les salles libres sur un planning ou sur un plan des lieux, réservent un
-                        créneau et gèrent leurs réservations.</p>
-                    <p class="projet__technos" data-champ="technologies">React JS, SASS, Bootstrap, Node.js, Express,
-                        MongoDB</p>
-                    <p><a href="https://github.com/antema102/Gestion-de-salle-r-servation-Orange-Digital-Center"
-                            target="_blank" rel="noopener noreferrer" data-champ="lien">Voir le code sur GitHub</a></p>
-                </div>
-                <div class="galerie" role="group" aria-label="Captures : gestion de salles">
-                    <a href="img/odc/odc_2.jpg"><img src="img/odc/odc_2.jpg" width="1877" height="906" loading="lazy"
-                            alt="Planning du jour, une colonne de couleur par salle"></a>
-                    <a href="img/odc/odc_5.jpg"><img src="img/odc/odc_5.jpg" width="1852" height="715" loading="lazy"
-                            alt="Plan des salles avec le détail d’une réservation"></a>
-                    <a href="img/odc/odc_3.jpg"><img src="img/odc/odc_3.jpg" width="1608" height="752" loading="lazy"
-                            alt="Liste des salles avec leur capacité"></a>
-                    <a href="img/odc/odc_4.jpg"><img src="img/odc/odc_4.jpg" width="1601" height="727" loading="lazy"
-                            alt="Liste des réservations par salle"></a>
-                </div>
-            </article>
-
-            <article class="projet">
-                <div class="projet__texte">
-                    <h3 data-champ="projet">Site vitrine d’externalisation</h3>
-                    <p class="projet__client">Pour <span data-champ="client">Wip Outsourcing</span></p>
-                    <p>Un site responsive et rapide à charger, optimisé pour le référencement, avec un suivi
-                        d’audience par Google Analytics.</p>
-                    <p class="projet__technos" data-champ="technologies">React JS, SASS, Node.js, Express, MongoDB</p>
-                    <p><a href="https://www.wipoutsourcing.com" target="_blank" rel="noopener noreferrer"
-                            data-champ="lien">Visiter wipoutsourcing.com</a></p>
-                </div>
-                <div class="galerie" role="group" aria-label="Captures : Wip Outsourcing">
-                    <a href="img/outsourcing/wip_1.webp"><img src="img/outsourcing/wip_1.webp" width="1586" height="824"
-                            loading="lazy" alt="Page d’accueil du site Wip Outsourcing"></a>
-                    <a href="img/outsourcing/wip_2.webp"><img src="img/outsourcing/wip_2.webp" width="1891" height="845"
-                            loading="lazy" alt="Témoignages de clients"></a>
-                    <a href="img/outsourcing/wip_4.webp"><img src="img/outsourcing/wip_4.webp" width="1749" height="759"
-                            loading="lazy" alt="Présentation des deux offres"></a>
-                    <a href="img/outsourcing/wip_3.webp"><img src="img/outsourcing/wip_3.webp" width="1887" height="615"
-                            loading="lazy" alt="Présentation des solutions"></a>
-                </div>
-            </article>
-
-            <article class="projet">
-                <div class="projet__texte">
-                    <h3 data-champ="projet">Gestion commerciale et stocks</h3>
-                    <p class="projet__client">Pour <a href="https://www.ilo-madagascar.com" target="_blank"
-                            rel="noopener noreferrer" data-champ="client">Ilo Madagascar</a></p>
-                    <p>Un logiciel de gestion complet : factures, proformas, avoirs, devis, clients, produits et
-                        mouvements de stock en temps réel.</p>
-                    <p class="projet__technos" data-champ="technologies">Laravel, PHP, MySQL, jQuery, Ajax</p>
-                    <p><a href="https://github.com/antema102/shop" target="_blank" rel="noopener noreferrer"
-                            data-champ="lien">Voir le code sur GitHub</a></p>
-                </div>
-                <div class="galerie" role="group" aria-label="Captures : gestion commerciale">
-                    <a href="img/ilo/ilo_%20(2).jpg"><img src="img/ilo/ilo_%20(2).jpg" width="1893" height="918"
-                            loading="lazy" alt="Tableau de bord du logiciel"></a>
-                    <a href="img/ilo/ilo_%20(3).jpg"><img src="img/ilo/ilo_%20(3).jpg" width="1917" height="932"
-                            loading="lazy" alt="Liste des factures avec filtres par statut"></a>
-                    <a href="img/ilo/ilo_%20(6).jpg"><img src="img/ilo/ilo_%20(6).jpg" width="1864" height="909"
-                            loading="lazy" alt="Liste des produits"></a>
-                </div>
-            </article>
-
-            <article class="projet">
-                <div class="projet__texte">
-                    <h3 data-champ="projet">Site vitrine</h3>
-                    <p class="projet__client">Pour <span data-champ="client">Ecotree</span></p>
-                    <p>Réalisé en freelance : présentation des offres, avis de clients et pages de contenu sur la
-                        gestion forestière.</p>
-                    <p class="projet__technos" data-champ="technologies">React JS, HTML, CSS, Bootstrap</p>
-                    <p><a href="https://ecotree.green/" target="_blank" rel="noopener noreferrer"
-                            data-champ="lien">Visiter ecotree.green</a></p>
-                </div>
-                <div class="galerie" role="group" aria-label="Captures : Ecotree">
-                    <a href="img/ecootree/ecotree_1.jpg"><img src="img/ecootree/ecotree_1.jpg" width="1888" height="921"
-                            loading="lazy" alt="Page d’accueil du site Ecotree"></a>
-                    <a href="img/ecootree/ecotree_2.jpg"><img src="img/ecootree/ecotree_2.jpg" width="1895" height="916"
-                            loading="lazy" alt="Présentation des offres"></a>
-                    <a href="img/ecootree/ecotree_5.jpg"><img src="img/ecootree/ecotree_5.jpg" width="1892" height="917"
-                            loading="lazy" alt="Page sur la gestion forestière durable"></a>
-                    <a href="img/ecootree/ecotree_4.jpg"><img src="img/ecootree/ecotree_4.jpg" width="1897" height="917"
-                            loading="lazy" alt="Page sur les bénéfices environnementaux"></a>
-                </div>
-            </article>
-        </section>
-
-        <section class="bloc" id="experience" aria-labelledby="experience-titre">
-            <h2 id="experience-titre">Expérience</h2>
-
-            <article class="poste">
-                <p class="poste__periode" data-champ="période">11/2024 – actuel</p>
-                <div>
-                    <h3 data-champ="poste">Data scraper, développeur Python</h3>
-                    <p class="poste__lieu">En <span data-champ="contrat">freelance</span>, <span
-                            data-champ="lieu">Maurice</span></p>
-                    <ul>
-                        <li>Recherche et collecte d’informations sur des sites complexes et dynamiques (JavaScript,
-                            formulaires, pagination, cookies).</li>
-                        <li>Analyse de la structure des sites et configuration des extractions par sélecteurs CSS et
-                            XPath.</li>
-                        <li>Nettoyage, normalisation et structuration des données avec des regex ; contrôles de
-                            cohérence et gestion des erreurs.</li>
-                        <li>Stratégies anti-blocage : temporisations, user-agents dynamiques, proxies rotatifs et
-                            gestion des captchas avec SeleniumBase.</li>
-                        <li>Scripts Python planifiés sur VM Windows, restitution par API REST (Flask) quand c’est
-                            nécessaire.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="poste">
-                <p class="poste__periode" data-champ="période">09/2024 – actuel</p>
-                <div>
-                    <h3 data-champ="poste">Développeur front-end et mobile</h3>
-                    <p class="poste__lieu"><span data-champ="entreprise">WipWork</span>, en <span
-                            data-champ="contrat">CDI</span> à <span data-champ="lieu">Antananarivo</span></p>
-                    <ul>
-                        <li>Interfaces dynamiques avec React.js, adaptées à l’ordinateur, à la tablette et au mobile.
-                        </li>
-                        <li>Optimisation des performances front-end : structure, chargement, qualité du code.</li>
-                        <li>Travail avec les designers pour transformer les maquettes Figma en applications
-                            fonctionnelles.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="poste">
-                <p class="poste__periode" data-champ="période">03/2024 – 09/2024</p>
-                <div>
-                    <h3 data-champ="poste">Intégrateur web</h3>
-                    <p class="poste__lieu"><span data-champ="entreprise">Afi Assurance</span>, en <span
-                            data-champ="contrat">CDD</span> à <span data-champ="lieu">Antananarivo</span></p>
-                    <ul>
-                        <li>Intégration de maquettes dans des applications web et mobiles avec React.js, Next.js et
-                            React Native.</li>
-                        <li>Performance (minification, images, scripts) et référencement (balisage sémantique,
-                            accessibilité).</li>
-                        <li>Développement back-end avec Node.js ; suivi agile avec Jira, Trello et Slack.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="poste">
-                <p class="poste__periode" data-champ="période">12/2023 – 02/2024</p>
-                <div>
-                    <h3 data-champ="poste">Développeur full stack</h3>
-                    <p class="poste__lieu"><span data-champ="entreprise">Gate Company International</span>, en <span
-                            data-champ="contrat">stage</span> à <span data-champ="lieu">Antananarivo</span></p>
-                    <ul>
-                        <li>Projet de gestion hôtelière : interfaces mobile (React Native) et web (React.js) en
-                            TypeScript.</li>
-                        <li>Back-end Node.js, Express et MongoDB pour les réservations.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="poste">
-                <p class="poste__periode" data-champ="période">05/2023 – 10/2023</p>
-                <div>
-                    <h3 data-champ="poste">Développeur full stack</h3>
-                    <p class="poste__lieu"><span data-champ="entreprise">Orange Digital Center</span>, en <span
-                            data-champ="contrat">stage</span> à <span data-champ="lieu">Antananarivo</span></p>
-                    <ul>
-                        <li>Développement complet d’une application de gestion et de réservation de salles, du
-                            front-end React au back-end Node.js.</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="poste">
-                <p class="poste__periode" data-champ="période">07/2021 – 09/2021</p>
-                <div>
-                    <h3 data-champ="poste">Développeur web PHP</h3>
-                    <p class="poste__lieu"><span data-champ="entreprise">Ilo Madagascar</span>, en <span
-                            data-champ="contrat">stage</span></p>
-                    <ul>
-                        <li>Application de gestion des stocks et des ventes avec Laravel et MySQL.</li>
-                    </ul>
-                </div>
-            </article>
-        </section>
-
-        <section class="bloc" id="competences" aria-labelledby="competences-titre">
-            <h2 id="competences-titre">Compétences et formation</h2>
-
-            <div class="savoir">
-                <dl class="competences">
-                    <div class="competence">
-                        <dt data-champ="domaine">Extraction de données</dt>
-                        <dd data-champ="outils">Selenium, SeleniumBase, BeautifulSoup, Requests, sélecteurs CSS et XPath
-                            (avancé), regex</dd>
-                    </div>
-                    <div class="competence">
-                        <dt data-champ="domaine">Qualité des données</dt>
-                        <dd data-champ="outils">nettoyage, normalisation, contrôles de cohérence, gestion d’erreurs</dd>
-                    </div>
-                    <div class="competence">
-                        <dt data-champ="domaine">Python et API</dt>
-                        <dd data-champ="outils">scripts d’automatisation, exécutions planifiées, Flask, API REST, GraphQL
-                        </dd>
-                    </div>
-                    <div class="competence">
-                        <dt data-champ="domaine">Web et mobile</dt>
-                        <dd data-champ="outils">JavaScript (ES6+), TypeScript, React.js, Next.js, React Native, Node.js,
-                            Express, HTML5, CSS, SASS</dd>
-                    </div>
-                    <div class="competence">
-                        <dt data-champ="domaine">Bases de données</dt>
-                        <dd data-champ="outils">MongoDB, MySQL, Oracle</dd>
-                    </div>
-                    <div class="competence">
-                        <dt data-champ="domaine">Outils</dt>
-                        <dd data-champ="outils">GitHub, Docker, Jira, Trello, Slack, Figma</dd>
-                    </div>
-                </dl>
-
-                <div class="parcours">
-                    <h3>Formation</h3>
-                    <ul>
-                        <li class="diplome">
-                            <strong data-champ="diplôme">Master 1 en informatique</strong>
-                            <span><span data-champ="spécialité">Base de données et génie logiciel</span>, <span
-                                    data-champ="établissement">CNTEMAD</span></span>
-                            <span data-champ="période">2021 – 2022</span>
-                        </li>
-                        <li class="diplome">
-                            <strong data-champ="diplôme">Licence en informatique</strong>
-                            <span><span data-champ="spécialité">Base de données et génie logiciel</span>, <span
-                                    data-champ="établissement">CNTEMAD</span></span>
-                            <span data-champ="période">2018 – 2021</span>
-                        </li>
-                        <li class="diplome">
-                            <strong data-champ="diplôme">Baccalauréat</strong>
-                            <span><span data-champ="spécialité">Série scientifique</span>, <span
-                                    data-champ="établissement">Lycée Jules Ferry Faravohitra</span></span>
-                            <span data-champ="période">2018</span>
-                        </li>
-                    </ul>
-
-                    <h3>Langues</h3>
-                    <p>Malagasy (langue maternelle), français (courant), anglais (notions).</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="bloc" id="contact" aria-labelledby="contact-titre">
-            <h2 id="contact-titre">Parlons de votre projet</h2>
-
-            <div class="contact">
-                <div class="contact__infos">
-                    <img src="img/portrait.webp" width="720" height="900" loading="lazy"
-                        alt="Antema Nirina Andriamihaja">
-                    <div>
-                        <p>Des données à collecter, une application à développer ? Décrivez-moi votre besoin, même en
-                            quelques lignes.</p>
-                        <ul class="contact__liens">
-                            <li><a href="tel:+261342642146">+261 34 26 421 46</a></li>
-                            <li><a href="https://www.linkedin.com/in/antema-nirina-andriamihaja-4483131a3"
-                                    target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                            <li><a href="https://github.com/antema102" target="_blank"
-                                    rel="noopener noreferrer">GitHub</a></li>
-                            <li><a href="https://www.facebook.com/antema102" target="_blank"
-                                    rel="noopener noreferrer">Facebook</a></li>
-                        </ul>
-                        <p class="contact__lieu">Andoharanofotsy, Antananarivo 102, Madagascar</p>
-                    </div>
-                </div>
-
-                <!-- Les attributs name sont lus par les templates EmailJS : ne pas les renommer -->
-                <form class="message" id="contactForm" novalidate>
-                    <div class="champ">
-                        <label for="name">Votre nom</label>
-                        <input id="name" name="from_name" type="text" autocomplete="name" required
-                            data-vide="Indiquez votre nom.">
-                    </div>
-                    <div class="champ">
-                        <label for="email">Votre email</label>
-                        <input id="email" name="reply_to" type="email" autocomplete="email" required
-                            data-vide="Indiquez votre email pour recevoir une réponse."
-                            data-invalide="Cet email semble incomplet. Il doit ressembler à nom@domaine.com.">
-                    </div>
-                    <div class="champ champ--large">
-                        <label for="subject">Sujet</label>
-                        <input id="subject" name="subject" type="text" required
-                            data-vide="Indiquez le sujet de votre message.">
-                    </div>
-                    <div class="champ champ--large">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="6" required
-                            data-vide="Écrivez votre message."></textarea>
-                    </div>
-                    <div class="message__envoi">
-                        <button class="bouton" type="submit">Envoyer le message</button>
-                        <p id="envoi-etat" role="status"></p>
-                    </div>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="pied">
-        <p>© 2026 Antema Nirina Andriamihaja</p>
-        <p><a href="#contenu">Revenir en haut</a></p>
-    </footer>
-
-    <dialog class="visionneuse" id="visionneuse" aria-label="Capture agrandie">
-        <img alt="">
-        <div class="visionneuse__barre">
-            <p></p>
-            <button type="button" data-pas="-1">Précédente</button>
-            <button type="button" data-pas="1">Suivante</button>
-            <button type="button" data-fermer>Fermer</button>
+      <div class="stage">
+        <div class="phones">
+          <button class="zoom phone" type="button" data-full="img/app-accueil.webp"><img src="img/app-accueil.webp" alt="Application WIPWork, accueil" width="674" height="1390" loading="lazy"></button>
+          <button class="zoom phone" type="button" data-full="img/app-recherche.webp"><img src="img/app-recherche.webp" alt="Application WIPWork, recherche de talents" width="674" height="1390" loading="lazy"></button>
+          <button class="zoom phone" type="button" data-full="img/app-offre.webp"><img src="img/app-offre.webp" alt="Application WIPWork, détail d’une offre" width="674" height="1390" loading="lazy"></button>
+          <button class="zoom phone" type="button" data-full="img/app-profil.webp"><img src="img/app-profil.webp" alt="Application WIPWork, espace entreprise" width="674" height="1390" loading="lazy"></button>
         </div>
-    </dialog>
-</body>
+      </div>
 
+      <div class="web-grid">
+        <button class="zoom frame big" type="button" data-full="img/wipwork-home.webp"><span class="bar"><i></i><i></i><i></i><em>wipwork.com</em></span><img src="img/wipwork-home.webp" alt="Page d’accueil de wipwork.com" width="1375" height="868" loading="lazy"></button>
+        <button class="zoom frame" type="button" data-full="img/wipwork-jobs.webp"><span class="bar"><i></i><i></i><i></i><em>wipwork.com/jobs</em></span><img src="img/wipwork-jobs.webp" alt="Liste des offres d’emploi avec filtres" width="1375" height="868" loading="lazy"></button>
+        <button class="zoom frame" type="button" data-full="img/wipwork-login.webp"><span class="bar"><i></i><i></i><i></i><em>wipwork.com/login</em></span><img src="img/wipwork-login.webp" alt="Page de connexion avec Google" width="1375" height="868" loading="lazy"></button>
+      </div>
+
+      <ul class="case-points">
+        <li><b>Mobile</b>Application React Native iOS et Android, publiée sur les stores</li>
+        <li><b>Web</b>Offres, filtres par pays et secteur, espaces candidat et entreprise</li>
+        <li><b>IA</b>Optimisation de CV avec la réponse affichée en direct</li>
+        <li><b>Compte</b>Connexion Google avec Firebase Auth, français et anglais</li>
+      </ul>
+    </article>
+
+    <!-- Two-up: Outsourcing + GateFirst -->
+    <div class="duo">
+      <article class="case case-card">
+        <button class="zoom frame" type="button" data-full="img/wipoutsourcing-home.webp"><span class="bar"><i></i><i></i><i></i><em>wipoutsourcing.com</em></span><img src="img/wipoutsourcing-home.webp" alt="Page d’accueil de wipoutsourcing.com" width="1375" height="868" loading="lazy"></button>
+        <p class="case-tag">Site vitrine</p>
+        <h3>WIP Outsourcing</h3>
+        <p>Site d’une société d’externalisation à Madagascar : offres, blog, témoignages, FAQ et demande de devis.</p>
+        <ul class="chips"><li>React</li><li>Sass</li><li>Google Analytics</li></ul>
+        <p class="case-links"><a href="https://www.wipoutsourcing.com" target="_blank" rel="noopener">wipoutsourcing.com</a></p>
+      </article>
+
+      <article class="case case-card case-gold">
+        <button class="zoom frame" type="button" data-full="img/gatefirst-desktop.webp"><span class="bar"><i></i><i></i><i></i><em>Maquette Figma</em></span><img src="img/gatefirst-desktop.webp" alt="Maquette GateFirst Aviation, version desktop" width="1375" height="862" loading="lazy"></button>
+        <p class="case-tag">Maquette Figma · desktop et mobile</p>
+        <h3>GateFirst Aviation</h3>
+        <p>Site pour un service d’assistance en vol et de conciergerie destiné à l’aviation d’affaires à Madagascar, avec la charte graphique du client.</p>
+        <div class="mini-shots">
+          <button class="zoom" type="button" data-full="img/gatefirst-mobile.webp"><img src="img/gatefirst-mobile.webp" alt="Maquette GateFirst Aviation, version mobile" width="390" height="1030" loading="lazy"></button>
+          <button class="zoom" type="button" data-full="img/gatefirst-services.webp"><img src="img/gatefirst-services.webp" alt="Maquette GateFirst Aviation, section des services" width="1100" height="1387" loading="lazy"></button>
+        </div>
+        <ul class="chips"><li>Figma</li><li>UI design</li><li>Charte graphique</li></ul>
+      </article>
+    </div>
+
+    <!-- ODC -->
+    <article class="case case-wide">
+      <div class="case-intro">
+        <p class="case-tag">Orange Digital Center Madagascar · stage 2023</p>
+        <h3>Réservation de salles</h3>
+        <p>Application web pour gérer les salles du centre : planning des réservations par salle, liste des salles et plan interactif qui montre les salles libres et occupées.</p>
+        <ul class="chips"><li>React</li><li>Bootstrap</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul>
+        <p class="case-links"><a href="https://github.com/antema102/Gestion-de-salle-r-servation-Orange-Digital-Center" target="_blank" rel="noopener">Code sur GitHub</a></p>
+      </div>
+      <div class="odc-shots">
+        <button class="zoom frame" type="button" data-full="img/odc-calendrier.webp"><span class="bar"><i></i><i></i><i></i><em>Planning</em></span><img src="img/odc-calendrier.webp" alt="Planning des réservations par salle" width="1400" height="676" loading="lazy"></button>
+        <button class="zoom frame" type="button" data-full="img/odc-plan.webp"><span class="bar"><i></i><i></i><i></i><em>Plan des salles</em></span><img src="img/odc-plan.webp" alt="Plan interactif des salles" width="1400" height="540" loading="lazy"></button>
+        <button class="zoom frame" type="button" data-full="img/odc-salles.webp"><span class="bar"><i></i><i></i><i></i><em>Liste des salles</em></span><img src="img/odc-salles.webp" alt="Liste des salles" width="1400" height="655" loading="lazy"></button>
+      </div>
+    </article>
+
+    <div class="more">
+      <article>
+        <p class="case-tag">Projet personnel · en cours</p>
+        <h3>Gestion de réseaux sociaux</h3>
+        <p>Publication programmée sur plusieurs comptes via les API officielles, suivi de l’audience et des revenus.</p>
+        <ul class="chips"><li>React</li><li>Node.js</li><li>PostgreSQL</li></ul>
+      </article>
+      <article>
+        <p class="case-tag">Freelance · clients à Maurice</p>
+        <h3>Automatisation de données</h3>
+        <p>Scripts de collecte sur des sites dynamiques, API pour exposer les données, export Google Sheets et tâches planifiées.</p>
+        <ul class="chips"><li>Python</li><li>Selenium</li><li>Node.js</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="parcours">
+    <header class="section-head"><h2>Parcours</h2></header>
+    <ol class="timeline">
+      <li><span class="when">2024 – aujourd’hui</span><div><h3>Développeur front-end et mobile</h3><p>WIPWork, CDI, Antananarivo</p></div></li>
+      <li><span class="when">2024 – aujourd’hui</span><div><h3>Développeur full-stack</h3><p>Freelance, clients à Maurice</p></div></li>
+      <li><span class="when">2024</span><div><h3>Intégrateur web</h3><p>AFI Assurance, CDD</p></div></li>
+      <li><span class="when">2023 – 2024</span><div><h3>Développeur full-stack</h3><p>Gate Company International, stage</p></div></li>
+      <li><span class="when">2023</span><div><h3>Développeur full-stack</h3><p>Orange Digital Center, stage</p></div></li>
+      <li><span class="when">2018 – 2023</span><div><h3>Licence et Master 1 en informatique</h3><p>CNTEMAD, bases de données et génie logiciel</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section" id="competences">
+    <header class="section-head"><h2>Compétences</h2></header>
+    <div class="skills">
+      <div><h3>Mobile</h3><p>React Native, Firebase, publication App Store et Google Play</p></div>
+      <div><h3>Web</h3><p>React, Next.js, TypeScript, Redux, Angular, Sass, Tailwind</p></div>
+      <div><h3>Serveur</h3><p>Node.js, Express, API REST, GraphQL</p></div>
+      <div><h3>Données</h3><p>MongoDB, MySQL, PostgreSQL</p></div>
+      <div><h3>Automatisation</h3><p>Python, Selenium, BeautifulSoup, Google Sheets API</p></div>
+      <div><h3>Outils</h3><p>Git, Docker, Figma, Jira</p></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-copy">
+      <h2>Un projet ou un poste à proposer&nbsp;?</h2>
+      <p>Écrivez-moi via le formulaire ou directement par email.</p>
+      <ul class="contact-links">
+        <li><a href="mailto:antema103@gmail.com">antema103@gmail.com</a></li>
+        <li><a href="tel:+261342642146">+261 34 26 421 46</a></li>
+        <li><a href="https://www.linkedin.com/in/antema-nirina-andriamihaja-4483131a3" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/antema102" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <form id="contactForm" class="form" novalidate>
+      <div class="row">
+        <label>Nom<input name="from_name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="reply_to" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Sujet<input name="subject" type="text" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <div class="form-foot">
+        <button class="btn" type="submit">Envoyer</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2026 Antema Nirina Andriamihaja</p>
+  <p>Antananarivo, Madagascar</p>
+</footer>
+
+<dialog class="viewer" aria-label="Capture en grand">
+  <button type="button" class="viewer-close">Fermer</button>
+  <img alt="">
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
 </html>
