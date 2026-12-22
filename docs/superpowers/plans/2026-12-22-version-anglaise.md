@@ -34,9 +34,9 @@
 
 ## Outil de test
 
-Le pilote se trouve dans `C:/Users/antem/AppData/Local/Temp/claude/s/073461518355/scratchpad/cdp.js`, noté `$S/cdp.js` ci-dessous. Les scénarios vont dans `$S/`.
+Le pilote est `$S/cdp.js`, où `$S` est le dossier temporaire de la session, hors du dépôt. Les scénarios vont dans `$S/`.
 
-Lancement : `node $S/cdp.js $S/shots $S/<scenario>.js C:/Users/antem/Desktop/portfolio`, puis `rm -rf $S/prof-*`.
+Lancement : `node $S/cdp.js $S/shots $S/<scenario>.js <racine du dépôt>`, puis `rm -rf $S/prof-*`.
 
 Un scénario exporte `async h => {}`, avec :
 - `h.go(url?)` : charge la page, par défaut `h.base` (la racine du site) ;
