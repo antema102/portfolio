@@ -40,3 +40,5 @@ The site is `index.html`, `css/style.css`, `js/main.js`, the variable font in `f
 - Check project screenshots for real people's names, emails and phone numbers before adding them.
 - Keep screenshots as WebP; the current ones are 30 to 140 KB.
 - **SEO:** both pages carry Open Graph tags and a JSON-LD `Person` block in `<head>`, in their own language, and `sitemap.xml` lists both pages. When the job title, links or skills change, update them too, and the sitemap's `lastmod`. A `robots.txt` here would be ignored: crawlers only read it at the domain root.
+- **Link previews:** `og:image` points to `img/apercu-fr.jpg` and `img/apercu-en.jpg`, 1200×630 images with the name, job title and main skills. They are JPG, not WebP, because some apps don't show WebP previews. Regenerate them when the job title or skills change.
+- **Search Console:** keep the `google-site-verification` meta tag in `index.html`; removing it can unverify the property.
