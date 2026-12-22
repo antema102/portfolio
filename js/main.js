@@ -102,7 +102,7 @@ var MSG = (function () {
 
     var btn = form.querySelector("button[type=submit]");
     btn.disabled = true; btn.textContent = MSG.formSending; show("");
-    emailjs.init({ publicKey: "9BYTqlM8GgIn1_e1o" });
+    emailjs.init({ publicKey: "ct_m2_xSgsXc5Osce" });
     emailjs.sendForm("service_v02c1ny", "template_ak8sug8", form)
       .then(function () { return emailjs.sendForm("service_v02c1ny", "template_hnq21th", form); })
       .then(function () { show(MSG.formSent, "ok"); form.reset(); })
