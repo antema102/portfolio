@@ -1,3 +1,42 @@
+/* Messages in the page language: French by default, English when <html lang="en"> */
+var MSG = (function () {
+  "use strict";
+  var link = document.querySelector('a[href^="mailto:"]');
+  var email = link ? link.textContent.trim() : "";
+  if (document.documentElement.lang === "en") {
+    return {
+      lang: "en",
+      menuOpen: "Open the menu",
+      menuClose: "Close the menu",
+      formEmpty: "Fill in all four fields to send the message.",
+      formBadEmail: "This email address isn’t valid.",
+      formNoService: "Sending isn’t working right now. Write to " + email + ".",
+      formSending: "Sending…",
+      formSent: "Message sent. You’ll get a copy by email.",
+      formFailed: "The message wasn’t sent. Try again or write to " + email + ".",
+      formSend: "Send",
+      botDown: "The assistant isn’t answering right now.",
+      botBusy: "Too many questions at once. Try again in a few minutes.",
+      botWrite: " You can write to " + email + "."
+    };
+  }
+  return {
+    lang: "fr",
+    menuOpen: "Ouvrir le menu",
+    menuClose: "Fermer le menu",
+    formEmpty: "Remplissez les quatre champs pour envoyer le message.",
+    formBadEmail: "Cette adresse email n’est pas valide.",
+    formNoService: "L’envoi ne marche pas pour le moment. Écrivez à " + email + ".",
+    formSending: "Envoi…",
+    formSent: "Message envoyé. Vous recevrez une copie par email.",
+    formFailed: "Le message n’est pas parti. Réessayez ou écrivez à " + email + ".",
+    formSend: "Envoyer",
+    botDown: "L’assistant ne répond pas pour le moment.",
+    botBusy: "",
+    botWrite: " Vous pouvez écrire à " + email + "."
+  };
+})();
+
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8,7 +47,7 @@
   function setMenu(open) {
     navBar.classList.toggle("open", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+    burger.setAttribute("aria-label", open ? MSG.menuClose : MSG.menuOpen);
   }
   burger.addEventListener("click", function () { setMenu(!navBar.classList.contains("open")); });
   navBar.querySelectorAll("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
@@ -57,18 +96,18 @@
     var f = form.elements;
     var name = f.from_name.value.trim(), email = f.reply_to.value.trim();
     var subject = f.subject.value.trim(), message = f.message.value.trim();
-    if (!name || !email || !subject || !message) { show("Remplissez les quatre champs pour envoyer le message.", "err"); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("Cette adresse email n’est pas valide.", "err"); return; }
-    if (typeof emailjs === "undefined") { show("L’envoi ne marche pas pour le moment. Écrivez à antema103@gmail.com.", "err"); return; }
+    if (!name || !email || !subject || !message) { show(MSG.formEmpty, "err"); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show(MSG.formBadEmail, "err"); return; }
+    if (typeof emailjs === "undefined") { show(MSG.formNoService, "err"); return; }
 
     var btn = form.querySelector("button[type=submit]");
-    btn.disabled = true; btn.textContent = "Envoi…"; show("");
+    btn.disabled = true; btn.textContent = MSG.formSending; show("");
     emailjs.init({ publicKey: "9BYTqlM8GgIn1_e1o" });
     emailjs.sendForm("service_v02c1ny", "template_ak8sug8", form)
       .then(function () { return emailjs.sendForm("service_v02c1ny", "template_hnq21th", form); })
-      .then(function () { show("Message envoyé. Vous recevrez une copie par email.", "ok"); form.reset(); })
-      .catch(function (err) { console.error("EmailJS", err); show("Le message n’est pas parti. Réessayez ou écrivez à antema103@gmail.com.", "err"); })
-      .finally(function () { btn.disabled = false; btn.textContent = "Envoyer"; });
+      .then(function () { show(MSG.formSent, "ok"); form.reset(); })
+      .catch(function (err) { console.error("EmailJS", err); show(MSG.formFailed, "err"); })
+      .finally(function () { btn.disabled = false; btn.textContent = MSG.formSend; });
   });
 })();
 
@@ -110,6 +149,14 @@
     return p;
   }
 
+  // The server answers in French: its message is shown only on the French page.
+  // Anything else (no JSON body, network error) gets the generic message.
+  function errorText(err) {
+    if (MSG.lang === "fr" && err.status && err.message) return err.message;
+    if (err.status === 429 && MSG.botBusy) return MSG.botBusy;
+    return MSG.botDown;
+  }
+
   function ask(text) {
     text = text.trim();
     if (!text || busy) return;
@@ -123,17 +170,23 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ messages: history.slice(-12) })
     })
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (res) {
+      .then(function (r) {
+        return r.json().then(function (d) { return d || {}; }, function () { return {}; }).then(function (d) {
+          if (r.ok && d.reply) return d.reply;
+          var err = new Error(typeof d.error === "string" ? d.error : "");
+          err.status = r.status;
+          throw err;
+        });
+      })
+      .then(function (reply) {
         wait.remove();
-        if (!res.ok || !res.d.reply) throw new Error(res.d.error || "Erreur");
-        add(res.d.reply, "bot");
-        history.push({ role: "assistant", text: res.d.reply });
+        add(reply, "bot");
+        history.push({ role: "assistant", text: reply });
       })
       .catch(function (err) {
         wait.remove();
         history.pop();
-        add((err && err.message && err.message !== "Failed to fetch" ? err.message : "L’assistant ne répond pas pour le moment.") + " Vous pouvez écrire à antema103@gmail.com.", "bot err");
+        add(errorText(err) + MSG.botWrite, "bot err");
       })
       .finally(function () { busy = false; send.disabled = false; input.focus(); });
   }
