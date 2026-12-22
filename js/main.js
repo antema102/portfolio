@@ -71,3 +71,73 @@
       .finally(function () { btn.disabled = false; btn.textContent = "Envoyer"; });
   });
 })();
+
+/* Assistant du portfolio (Gemini via une fonction Vercel) */
+(function () {
+  "use strict";
+  var meta = document.querySelector('meta[name="chat-api"]');
+  var api = meta && meta.content.trim();
+  var root = document.querySelector(".assistant");
+  if (!api || !root) return;           // pas configuré : le bouton reste caché
+  root.hidden = false;
+
+  var toggle = root.querySelector(".assistant-toggle");
+  var panel = root.querySelector(".assistant-panel");
+  var log = root.querySelector(".assistant-log");
+  var form = root.querySelector(".assistant-form");
+  var input = form.querySelector("input");
+  var send = form.querySelector("button");
+  var suggest = root.querySelector(".assistant-suggest");
+  var history = [];
+  var busy = false;
+
+  function open(state) {
+    panel.hidden = !state;
+    toggle.hidden = state;
+    toggle.setAttribute("aria-expanded", String(state));
+    if (state) input.focus(); else toggle.focus();
+  }
+  toggle.addEventListener("click", function () { open(true); });
+  root.querySelector(".assistant-close").addEventListener("click", function () { open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) open(false); });
+
+  function add(text, cls) {
+    var p = document.createElement("p");
+    p.className = "msg " + cls;
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+
+  function ask(text) {
+    text = text.trim();
+    if (!text || busy) return;
+    busy = true; send.disabled = true; suggest.hidden = true;
+    add(text, "user");
+    history.push({ role: "user", text: text });
+    var wait = add("…", "bot typing");
+
+    fetch(api, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-12) })
+    })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        wait.remove();
+        if (!res.ok || !res.d.reply) throw new Error(res.d.error || "Erreur");
+        add(res.d.reply, "bot");
+        history.push({ role: "assistant", text: res.d.reply });
+      })
+      .catch(function (err) {
+        wait.remove();
+        history.pop();
+        add((err && err.message && err.message !== "Failed to fetch" ? err.message : "L’assistant ne répond pas pour le moment.") + " Vous pouvez écrire à antema103@gmail.com.", "bot err");
+      })
+      .finally(function () { busy = false; send.disabled = false; input.focus(); });
+  }
+
+  form.addEventListener("submit", function (e) { e.preventDefault(); var t = input.value; input.value = ""; ask(t); });
+  suggest.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", function () { ask(b.textContent); }); });
+})();
