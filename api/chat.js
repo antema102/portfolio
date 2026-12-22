@@ -1,8 +1,10 @@
 // Assistant du portfolio : fonction Vercel qui interroge Gemini.
 // La clé reste côté serveur (variable d'environnement GEMINI_API_KEY).
 
-const MODELS = [process.env.GEMINI_MODEL || "gemini-3.8-flash"]
-  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.6-flash").split(","))
+// 3.5 Flash-Lite d'abord : Google le recommande pour les gros volumes, et les
+// modèles 3.8 et 3.6 (génération précédente) répondent souvent 503 « high demand ».
+const MODELS = [process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"]
+  .concat((process.env.GEMINI_FALLBACKS || "gemini-3.8-flash").split(","))
   .map((s) => s.trim()).filter((m, i, a) => m && a.indexOf(m) === i);
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
   "https://antema102.github.io,https://portfolio-antema.vercel.app,http://localhost:8765")
