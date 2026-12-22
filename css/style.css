@@ -183,6 +183,7 @@ h1, h2, h3, p { margin: 0; }
   .nav { gap: 10px; width: calc(100% - 24px); flex-wrap: wrap; border-radius: 26px; }
   .brand { margin-right: auto; }
   .nav-cv { order: 1; }
+  .nav-cv-lang { display: none; }
   .burger { display: flex; }
   .nav nav { display: none; order: 3; width: 100%; flex-direction: column; gap: 0; padding: 6px 6px 8px; }
   .nav.open nav { display: flex; }

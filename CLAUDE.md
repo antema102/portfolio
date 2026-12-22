@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Single-page portfolio, published with GitHub Pages at https://antema102.github.io/portfolio/ from `main`. Plain HTML, CSS and JavaScript with no build step or dependency, plus one Vercel function for the AI assistant. All visible text is in French; keep it that way.
+Single-page portfolio, published with GitHub Pages at https://antema102.github.io/portfolio/ from `main`. Plain HTML, CSS and JavaScript with no build step or dependency, plus one Vercel function for the AI assistant. French is the default language; `en/index.html` is the English copy. When the content of `index.html` changes, change `en/index.html` the same way.
 
 The content follows the CV at `cv/CV-Antema-Andriamihaja.pdf`: full-stack developer, React / React Native first, Node.js on the server, Python for automation and scraping. Don't add a skill or claim the CV doesn't support.
 
@@ -20,10 +20,11 @@ python -m http.server 8000
 
 The site is `index.html`, `css/style.css`, `js/main.js`, the variable font in `fonts/` (Instrument, loaded with `@font-face`) and the WebP screenshots in `img/`.
 
-- **Styles:** colours, radius and page width are CSS variables in `:root` at the top of `style.css`. There is a single dark theme. Breakpoints are 1000px and 680px.
+- **Styles:** colours, radius and page width are CSS variables in `:root` at the top of `style.css`. There is a single dark theme. Breakpoints are 1000px and 680px, plus 359px to keep the nav bar on one line on the narrowest phones.
 - **Screenshots:** each `.zoom` button carries the full-size image in `data-full`; `main.js` opens it in the `<dialog class="viewer">`.
 - **Hero collage:** the `.shot` elements move with the pointer according to their `data-depth`, only with a fine pointer and without reduced motion.
 - **Mobile menu:** below 680px, `.burger` toggles the `open` class on `.nav`.
+- **Languages:** `en/index.html` reuses the same CSS, JS, images, fonts and CV through `../` paths, and keeps the French section ids. The `.lang` switcher in the nav links the two pages, and both pages carry the same `hreflang` links. `main.js` picks its messages from `<html lang>`. There is only a French CV, so the English page labels it "(French)".
 
 **AI assistant:** the "Poser une question" chat widget at the bottom right. The page stays static on GitHub Pages; the widget posts the conversation to a Vercel serverless function, `api/chat.js`, which calls the Gemini API. The function's URL is in `<meta name="chat-api">` in `index.html`; without that tag the widget stays hidden.
 
